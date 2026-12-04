@@ -1,8 +1,8 @@
-# FROSTWERK – Der Instandhalter
+# Stillstand verboten! – Der Instandhalter
 
 Ein kleines Browsergame in einer Eisfabrik, präsentiert von **Grollmus**.
 
-Du bist Instandhalter der Frostwerk Eisfabrik. Sieben Prozessmaschinen und ein Leitstand machen aus Milch Eiscreme. Fällt **eine** davon aus, steht die ganze Linie. Behebe Störungen, verdiene mit laufender Produktion Budget und bilde dich in der **Grollmus Akademie** weiter, bis du alle sechs Technologien gemeistert hast.
+Du bist Instandhalter der Frizzolo Eisfabrik. Sieben Prozessmaschinen und ein Leitstand machen aus Milch Eiscreme. Fällt **eine** davon aus, steht die ganze Linie. Behebe Störungen, verdiene mit laufender Produktion Budget und bilde dich in der **Grollmus Akademie** weiter, bis du alle sechs Technologien gemeistert hast.
 
 ## Starten
 
@@ -60,11 +60,11 @@ Auf kleinen Displays werden HUD, Skill-Leiste und Dialoge automatisch vergröße
 
   Beide Beträge steigen mit deinem Gesamtlevel. Steht die Linie und reicht das Budget nicht, weist dich ein Hinweis auf die Werkleitung hin.
 - **Praxisrabatt:** Jede selbst behobene Störung gibt −5 % auf die nächste Schulung dieser Technologie (max. −25 %).
-- **Ende:** Sind alle sechs Technologien auf Stufe 5, gibt es das Grollmus-Akademie-Zertifikat „Meister-Instandhalter“ mit Statistik und Sternebewertung nach Linienverfügbarkeit. Die Bestzeit wird lokal gespeichert.
+- **Ende:** Sind alle sechs Technologien auf Stufe 5, gibt es das Grollmus-Akademie-Zertifikat „Meister-Instandhalter“ mit Statistik und Sternebewertung nach Linienverfügbarkeit (★★★ ab 70 %, ★★ ab 55 %). Die Bestzeit wird lokal gespeichert.
 
 ## Anpassen
 
-- Das Balancing (Erlöse, Kurskosten, Störungsrate, Herstellerservice, Zuschuss, Vorschuss …) steht im Objekt `CFG` am Anfang von [game.js](game.js).
+- Das Balancing (Erlöse, Kurskosten, Störungsrate, Herstellerservice, Zuschuss, Vorschuss, Sternegrenzen …) steht im Objekt `CFG` am Anfang von [game.js](game.js).
 - Störungstexte, Grollmus-Tipps und Fachfragen der Werkleitung stehen in `FAULTS`, `TIPS` und `QUIZ`. Bei `QUIZ` ist die erste Antwort jeweils die richtige; die Reihenfolge wird im Spiel gemischt.
 - Die Herstellernamen (`maker` in `MACHINES`) sind frei erfunden.
 - Die Sponsorfarbe ist `--grollmus` in [style.css](style.css). Bitte vor einer Veröffentlichung mit dem Corporate Design abgleichen. Das Logo ist aktuell nur eine Text-Wortmarke, und die Sponsortexte sind Platzhalter, die Marketing freigeben sollte.

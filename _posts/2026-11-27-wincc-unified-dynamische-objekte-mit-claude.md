@@ -51,6 +51,7 @@ Unified**: Daten, die im Spiel entstehen, etwa der Spielstatus, die Punkte oder 
 Schildwert, stehen als **Datenpunkte in WinCC Unified** zur Verfügung. Im Screenshot sieht man
 rechts daneben ganz normale WinCC-Objekte: Ein Schieberegler zeigt den Schildwert, Felder zeigen
 GameState und Score, und über eine Checkbox lässt sich „Auto Fire“ schalten.
+Inzwischen kann man das Spiel auch [hier im Browser spielen]({% post_url 2026-12-04-uss-grollmus-vorgestellt %}).
 
 **Herangehensweise: Dokumentation mitgeben.** Für ein Custom Web Control reicht Allgemeinwissen
 nicht aus. Es muss ein bestimmtes Paketformat einhalten und über die Schnittstelle von Siemens

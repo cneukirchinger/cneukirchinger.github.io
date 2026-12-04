@@ -5,3 +5,6 @@ _site/
 .bundle/
 vendor/
 Gemfile.lock
+
+# Siemens WebCC-Fassade (urheberrechtlich geschützt, nicht veröffentlichen)
+apps/uss-grollmus/js/webcc.min.js

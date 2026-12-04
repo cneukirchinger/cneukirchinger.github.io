@@ -208,7 +208,7 @@ kbd { font-family: inherit; font-size: 10px; background: #0005; border: 1px soli
 .title { text-align: center; width: 900px; max-width: 100%; }
 .title .pre { color: var(--grollmus2); letter-spacing: 4px; font-size: 13px; text-transform: uppercase; }
 .title h1 {
-  font-size: 84px; margin: 6px 0 0; letter-spacing: 10px; font-weight: 900;
+  font-size: 60px; margin: 6px 0 0; letter-spacing: 4px; font-weight: 900;
   background: linear-gradient(#ffffff, #8fd3ff 60%, #3b8cf0); -webkit-background-clip: text; background-clip: text; color: transparent;
   text-shadow: 0 0 40px #4fa3ff40;
 }
@@ -379,7 +379,7 @@ body.compact .afoot { position: sticky; bottom: -14px; margin: 8px -16px -14px; 
 body.compact .ftext { font-size: 15px; }
 body.compact #toasts { width: 60%; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); }
 body.compact .toast { font-size: 12px; padding: 6px 10px; }
-body.compact .title h1 { font-size: 52px; letter-spacing: 6px; }
+body.compact .title h1 { font-size: 40px; letter-spacing: 2px; }
 body.compact .title h3 { margin-bottom: 10px; }
 body.compact .story { font-size: 13px; line-height: 1.45; padding: 10px 14px; }
 body.compact .controls { margin: 10px 0; }

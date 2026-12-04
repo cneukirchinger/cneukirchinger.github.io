@@ -1,22 +1,24 @@
 ---
-title: "Frostwerk – Der Instandhalter"
+title: "Stillstand verboten! – Der Instandhalter"
 excerpt: "Browsergame in einer Eisfabrik: Störungen beheben, Budget verdienen und sich in sechs Automatisierungs-Technologien zum Meister-Instandhalter hocharbeiten."
 header:
-  teaser: /assets/images/frostwerk-halle.jpg
-  overlay_image: /assets/images/frostwerk-halle.jpg
+  teaser: /assets/images/stillstand-verboten-halle.jpg
+  overlay_image: /assets/images/stillstand-verboten-halle.jpg
   overlay_filter: 0.6
   actions:
-    - label: "Frostwerk spielen"
-      url: "/apps/frostwerk/"
+    - label: "Stillstand verboten! spielen"
+      url: "/apps/stillstand-verboten/"
 tags: [Spiel, Automatisierung, JavaScript]
+redirect_from:
+  - /projects/frostwerk/
 ---
 
-Du bist Instandhalter in der Frostwerk Eisfabrik. Sieben Prozessmaschinen und ein Leitstand
+Du bist Instandhalter in der Frizzolo Eisfabrik. Sieben Prozessmaschinen und ein Leitstand
 machen aus Milch Eiscreme. Fällt **eine** davon aus, steht die ganze Linie.
 
-**[▶ Frostwerk spielen]({{ "/apps/frostwerk/" | relative_url }})**
+**[▶ Stillstand verboten! spielen]({{ "/apps/stillstand-verboten/" | relative_url }})**
 
-![Die Fabrikhalle mit der Produktionslinie von der Rohstoffannahme bis zum Härtetunnel]({{ "/assets/images/frostwerk-halle.jpg" | relative_url }})
+![Die Fabrikhalle mit der Produktionslinie von der Rohstoffannahme bis zum Härtetunnel]({{ "/assets/images/stillstand-verboten-halle.jpg" | relative_url }})
 
 ## Spielprinzip
 
@@ -53,4 +55,6 @@ Reines HTML, CSS und JavaScript ohne Abhängigkeiten. Die Fabrikhalle wird auf e
 gezeichnet, alle Grafiken entstehen prozedural im Code, die Töne erzeugt die WebAudio-API.
 Die Bestzeit wird lokal im Browser gespeichert.
 
-Mehr dazu im Blogpost: [Frostwerk: Die Eisfabrik muss laufen]({% post_url 2026-11-19-frostwerk-vorgestellt %}).
+Mehr dazu im Blogpost: [Stillstand verboten! Die Eisfabrik muss laufen]({% post_url 2026-11-19-stillstand-verboten-vorgestellt %}).
+
+*Hinweis: Das Spiel hieß ursprünglich „Frostwerk – Der Instandhalter“ und wurde aus rechtlichen Gründen umbenannt.*

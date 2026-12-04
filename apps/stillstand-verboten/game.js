@@ -1,5 +1,5 @@
 /* =====================================================================
-   FROSTWERK – Der Instandhalter
+   STILLSTAND VERBOTEN! – Der Instandhalter
    Ein kleines Browsergame in einer Eisfabrik. Präsentiert von Grollmus.
    Keine Abhängigkeiten – einfach index.html im Browser öffnen.
    ===================================================================== */
@@ -15,7 +15,9 @@ const CFG = {
   batchTime: 1.2,         // s pro Charge Eis, wenn die Linie läuft
   batchValue: 10,         // € pro Charge
   maxFaults: 3,           // max. gleichzeitige Störungen
-  onlineBase: 90, onlineStep: 50,   // Kurskosten: base + step * Stufe
+  faultMin: 14, faultMax: 20, // s zwischen zwei Störungen (zufällig) …
+  faultLvl: 0.05,         // … verlängert um 5 % je Gesamt-Skillstufe (vorbeugende Instandhaltung)
+  onlineBase: 110, onlineStep: 65,  // Kurskosten: base + step * Stufe
   onlineTimeBase: 8, onlineTimeStep: 2,
   presenceFactor: 1.25,   // Präsenz-Aufschlag auf die Kursgebühr
   presenceDowntime: 150,  // geplanter Stillstand während Präsenzschulung (€)
@@ -28,6 +30,7 @@ const CFG = {
   practiceDiscount: 0.05, maxDiscount: 0.25,
   repairBonusBase: 10, repairBonusLvl: 10, repairBonusSev: 5, // Geldbonus für selbst behobene Störungen
   postRepairGrace: 3,     // s Schonfrist nach Ende einer Reparatur, bevor die nächste Störung kommen kann
+  star3: 70, star2: 55,   // Mindest-Linienverfügbarkeit (%) für 3 bzw. 2 Sterne
 };
 
 const TECH = {
@@ -99,7 +102,7 @@ const MACHINES = [
   { name: 'Mischer',         kind: 'mixer',   techs: ['drv', 'sps'], maker: 'Rührwerk Huber' },
   { name: 'Pasteurisierer',  kind: 'pasteur', techs: ['sps', 'hmi', 'pb'], maker: 'Plattentherm' },
   { name: 'Homogenisator',   kind: 'homog',   techs: ['drv', 'pb'], maker: 'Druckwerk Sommer' },
-  { name: 'Gefrierzylinder', kind: 'freezer', techs: ['sps', 'pn', 'drv'], maker: 'Frostline Anlagenbau' },
+  { name: 'Gefrierzylinder', kind: 'freezer', techs: ['sps', 'pn', 'drv'], maker: 'Kryvant Gefriertechnik' },
   { name: 'Abfüllung',       kind: 'filler',  techs: ['pn', 'drv', 'hmi'], maker: 'Kegel Abfülltechnik' },
   { name: 'Härtetunnel',     kind: 'tunnel',  techs: ['pn', 'sec'], maker: 'Polarwerk' },
 ].map((m, i) => ({ ...m, x: 220 + i * 148, y: LINE_Y, w: MW, h: MH }));
@@ -158,7 +161,7 @@ fit();
 // ---------------------------------------------------------------------
 // Sound (WebAudio, prozedural)
 // ---------------------------------------------------------------------
-let actx = null, muted = store.get('frostwerk-muted') === '1';
+let actx = null, muted = store.get('stillstand-muted') === '1';
 function audioInit() {
   if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch { /* kein Audio */ } }
   if (actx && actx.state === 'suspended') actx.resume().catch(() => {});   // iOS/Android: erst nach Nutzergeste
@@ -189,7 +192,7 @@ const SFX = {
 let G = null;
 const player = { x: START_POS.x, y: START_POS.y, r: 15, face: 1, walk: 0, moving: false, target: null, stuck: 0 };
 const particles = [], floats = [];
-let playerName = store.get('frostwerk-name') || 'Instandhalter';
+let playerName = store.get('stillstand-name') || 'Instandhalter';
 
 function newGame() {
   G = {
@@ -260,7 +263,7 @@ addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; if (G && G.mode === 'walk') setPause(true); });
 
 function onKey(k) {
-  if (k === 'm') { muted = !muted; store.set('frostwerk-muted', muted ? '1' : '0'); toast(muted ? 'Ton aus' : 'Ton an', '', 1.5); return; }
+  if (k === 'm') { muted = !muted; store.set('stillstand-muted', muted ? '1' : '0'); toast(muted ? 'Ton aus' : 'Ton an', '', 1.5); return; }
   if (!G) { if (k === 'enter') startGame(); return; }
   switch (G.mode) {
     case 'walk':
@@ -820,7 +823,7 @@ function openSponsor() {
   modal.className = '';
   modal.innerHTML = `<div class="panel sponsorinfo">
     <span class="glogo">GROLLMUS</span>
-    <h2>Offizieller Sponsor der Frostwerk Eisfabrik</h2>
+    <h2>Offizieller Sponsor der Frizzolo Eisfabrik</h2>
     <p>Ohne Automatisierung kein Eis: SPS, Feldbusse, Antriebe, Bedienen &amp; Beobachten und Industrial Security
        müssen perfekt zusammenspielen. Grollmus bringt Instandhalter mit Schulungen auf den neuesten Stand – online und in Präsenz.</p>
     <p>Im Spiel findest du Grollmus hier:</p>
@@ -929,7 +932,7 @@ function renderHud() {
   $('#h-prod').textContent = G.produced.toLocaleString('de-DE') + ' 🍦';
   const av = G.run > 0 ? 100 * G.up / G.run : 100;
   const ae = $('#h-avail'); ae.textContent = av.toFixed(1) + ' %';
-  ae.style.color = av > 85 ? '#81c784' : av > 65 ? '#ffd54f' : '#e57373';
+  ae.style.color = av >= CFG.star3 ? '#81c784' : av >= CFG.star2 ? '#ffd54f' : '#e57373';
   $('#h-time').textContent = fmtTime(G.time);
   $('#h-rank').textContent = G.rank;
   const adv = $('#h-adv'); adv.textContent = G.advance > 0 ? fmtMoney(G.advance) + ' offen' : '–';
@@ -966,7 +969,7 @@ function update(dt) {
   if (!repairing) G.nextFault -= dt;
   if (!repairing && G.nextFault <= 0) {
     spawnFault();
-    G.nextFault = rand(8, 13) * (1 + totalLvl() * 0.025);
+    G.nextFault = rand(CFG.faultMin, CFG.faultMax) * (1 + totalLvl() * CFG.faultLvl);
   }
   for (const mc of MACHINES) {
     if (mc.fault) {
@@ -1430,13 +1433,13 @@ function showTitle() {
   G = null;
   modal.className = 'hidden'; modal.innerHTML = '';
   screenEl.className = ''; screenEl.style.background = '';
-  const best = store.get('frostwerk-best');
+  const best = store.get('stillstand-best');
   screenEl.innerHTML = `<div class="title">
     <div class="pre">Ein Instandhalter-Abenteuer</div>
-    <h1>FROSTWERK</h1>
+    <h1>STILLSTAND VERBOTEN!</h1>
     <h3>Die Eisfabrik muss laufen.</h3>
     <div class="story">
-      Du bist <b>Instandhalter</b> in der Frostwerk Eisfabrik. Sieben Prozessmaschinen und ein Leitstand verwandeln Milch in Eiscreme –
+      Du bist <b>Instandhalter</b> in der Frizzolo Eisfabrik. Sieben Prozessmaschinen und ein Leitstand verwandeln Milch in Eiscreme –
       doch sobald <b>eine</b> Maschine stört, steht die ganze Linie. SPS, PROFINET, PROFIBUS, Antriebe, HMI &amp; SCADA und Industrial Security:
       jede Störung verlangt das passende Know-how.<br><br>
       Verdiene mit laufender Produktion Budget und bilde dich in der <b>Grollmus Akademie</b> weiter – <b>online</b> am Terminal oder
@@ -1466,7 +1469,7 @@ function startGame() {
   audioInit();
   if (touchMode) goFullscreen();
   const inp = $('#pname');
-  if (inp) { playerName = inp.value.trim() || 'Instandhalter'; store.set('frostwerk-name', playerName); inp.blur(); }
+  if (inp) { playerName = inp.value.trim() || 'Instandhalter'; store.set('stillstand-name', playerName); inp.blur(); }
   screenEl.className = 'hidden'; screenEl.innerHTML = '';
   newGame();
   renderHud();
@@ -1487,10 +1490,10 @@ function showEnd() {
   G.mode = 'end';
   modal.className = 'hidden';
   const av = G.run > 0 ? 100 * G.up / G.run : 100;
-  const stars = av >= 85 ? 3 : av >= 70 ? 2 : 1;
-  const best = +(store.get('frostwerk-best') || 0);
+  const stars = av >= CFG.star3 ? 3 : av >= CFG.star2 ? 2 : 1;
+  const best = +(store.get('stillstand-best') || 0);
   const isBest = !best || G.time < best;
-  if (isBest) store.set('frostwerk-best', String(Math.floor(G.time)));
+  if (isBest) store.set('stillstand-best', String(Math.floor(G.time)));
   const date = new Date().toLocaleDateString('de-DE');
   SFX.level();
   screenEl.className = ''; screenEl.style.background = '';
@@ -1498,7 +1501,7 @@ function showEnd() {
     <div class="cert">
       <div class="ch"><span class="glogo">GROLLMUS</span><span style="font-size:11px;letter-spacing:2px;color:#7a5c12">AKADEMIE</span></div>
       <h1>Zertifikat</h1>
-      <div style="font-size:12px;letter-spacing:2px;color:#7a5c12">MEISTER-INSTANDHALTER · FROSTWERK EISFABRIK</div>
+      <div style="font-size:12px;letter-spacing:2px;color:#7a5c12">MEISTER-INSTANDHALTER · FRIZZOLO EISFABRIK</div>
       <div class="who">${esc(playerName)}</div>
       <p>hat alle sechs Automatisierungstechnologien bis zur Höchststufe gemeistert und die Eisproduktion souverän am Laufen gehalten:</p>
       <ul>${TK.map(t => `<li>${TECH[t].name}</li>`).join('')}</ul>
@@ -1508,6 +1511,7 @@ function showEnd() {
     <div class="endstats">
       <h2>Schicht beendet!</h2>
       <div class="stars">${'★'.repeat(stars)}<span style="color:#3a4556">${'★'.repeat(3 - stars)}</span></div>
+      <p class="small" style="margin:0">Linienverfügbarkeit: ★★★ ab ${CFG.star3} % · ★★ ab ${CFG.star2} %</p>
       <div class="sgrid">
         <span>Zeit bis zum Meister</span><span>${fmtTime(G.time)}${isBest ? ' 🏆' : ''}</span>
         <span>Verfügbarkeit der Linie</span><span>${av.toFixed(1)} %</span>
@@ -1564,7 +1568,7 @@ function drawIdle(t) {
 }
 
 // Debug-/Test-Hook (z. B. für automatisierte Tests) – beeinflusst das Spiel nicht
-window.__frostwerk = { get state() { return G; }, MACHINES, CFG, spawnFault: () => spawnFault(), levelUp: (t, n) => levelUp(t, n, 'Test'),
+window.__stillstand = { get state() { return G; }, MACHINES, CFG, spawnFault: () => spawnFault(), levelUp: (t, n) => levelUp(t, n, 'Test'),
   openAcademy: () => openAcademy(), openFault: m => openFault(m), startMinigame: m => startMinigame(m), update: dt => update(dt), startPresence: t => startPresence(t), openBoss: () => openBoss(), answerQuiz: k => answerQuiz(k), QUIZ };
 
 showTitle();

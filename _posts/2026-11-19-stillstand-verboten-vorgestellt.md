@@ -1,30 +1,32 @@
 ---
-title: "Frostwerk: Die Eisfabrik muss laufen"
+title: "Stillstand verboten! Die Eisfabrik muss laufen"
 date: 2026-11-19 10:00:00 +0100
 excerpt: "Ein kleines Browsergame über Instandhaltung: Wer eine Eisfabrik am Laufen halten will, muss Störungen beheben und sich in SPS, Feldbussen, Antrieben und Security weiterbilden."
 categories: [Projekte]
-tags: [Frostwerk, Spiel, Automatisierung, JavaScript]
+tags: [Stillstand verboten, Spiel, Automatisierung, JavaScript]
 header:
-  teaser: /assets/images/frostwerk-halle.jpg
+  teaser: /assets/images/stillstand-verboten-halle.jpg
 toc: true
 toc_label: "Inhalt"
+redirect_from:
+  - /blog/2026/frostwerk-vorgestellt/
 ---
 
 Wenn in einer Produktionsanlage eine einzige Maschine stehen bleibt, steht oft die ganze Linie.
 Genau dieses Gefühl steckt in meinem neuen Projekt:
-**[Frostwerk – Der Instandhalter]({{ "/apps/frostwerk/" | relative_url }})**, ein kleines
+**[Stillstand verboten! – Der Instandhalter]({{ "/apps/stillstand-verboten/" | relative_url }})**, ein kleines
 Browsergame, das in einer Eisfabrik spielt.
 
-![Titelbildschirm von Frostwerk]({{ "/assets/images/frostwerk-titel.jpg" | relative_url }})
+![Titelbildschirm von Stillstand verboten!]({{ "/assets/images/stillstand-verboten-titel.jpg" | relative_url }})
 
 ## Worum geht's?
 
-Du bist Instandhalter der Frostwerk Eisfabrik. Sieben Prozessmaschinen und ein Leitstand
+Du bist Instandhalter der Frizzolo Eisfabrik. Sieben Prozessmaschinen und ein Leitstand
 machen aus Milch Eiscreme: Rohstoffannahme, Mischer, Pasteurisierer, Homogenisator,
 Gefrierzylinder, Abfüllung und Härtetunnel. Solange alles läuft, bringt jede Charge Eis Geld
 ein. Sobald aber eine Maschine stört, steht alles still, und die Uhr läuft gegen dich.
 
-![Die Fabrikhalle: oben die Produktionslinie, unten Leitstand und Instandhaltung]({{ "/assets/images/frostwerk-halle.jpg" | relative_url }})
+![Die Fabrikhalle: oben die Produktionslinie, unten Leitstand und Instandhaltung]({{ "/assets/images/stillstand-verboten-halle.jpg" | relative_url }})
 
 ## Sechs Technologien
 
@@ -69,14 +71,19 @@ Zertifikat mit Statistik und Sternen, je nachdem, wie hoch die Verfügbarkeit de
 
 ## Technik
 
-Wie schon der [Tipptrainer]({{ "/projects/tipptrainer/" | relative_url }}) kommt Frostwerk ohne
+Wie schon der [Tipptrainer]({{ "/projects/tipptrainer/" | relative_url }}) kommt Stillstand verboten! ohne
 Frameworks und ohne Build-Schritt aus: eine HTML-Datei, ein Stylesheet und ein JavaScript.
 Die Halle wird auf einem Canvas gezeichnet. Alle Grafiken entstehen prozedural im Code, es gibt
 also keine einzige Bilddatei, und die Soundeffekte erzeugt die WebAudio-API.
 
 ## Spielen
 
-👉 **[Schicht beginnen]({{ "/apps/frostwerk/" | relative_url }})**
+👉 **[Schicht beginnen]({{ "/apps/stillstand-verboten/" | relative_url }})**
 
 Steuerung, Spielregeln im Detail und eine Tastenübersicht gibt es auf der
-[Projektseite]({{ "/projects/frostwerk/" | relative_url }}).
+[Projektseite]({{ "/projects/stillstand-verboten/" | relative_url }}).
+
+**PS (04.12.2026):** Das Spiel ist ursprünglich unter dem Namen „Frostwerk – Der Instandhalter“
+erschienen und musste aus rechtlichen Gründen umbenannt werden. Es heißt jetzt
+„Stillstand verboten! – Der Instandhalter“, die Eisfabrik im Spiel heißt Frizzolo. Am Spiel selbst
+hat sich nichts geändert. Die alten Links leiten automatisch auf die neue Adresse weiter.
